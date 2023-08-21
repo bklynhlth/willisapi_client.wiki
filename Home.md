@@ -1,7 +1,6 @@
 Welcome to the Github Wiki for the WillisAPI Client, the official python interface for interacting with Brooklyn Health’s WillisAPI. Here, you will find setup and user instructions. 
 
 
-
 ### Gaining access
 
 Before you can get started with WillisAPI, you will need to have an account with Brooklyn Health. If you don’t have one just yet and are interested in using the API, be sure to [getintouch@brooklyn.health](mailto:getintouch@brooklyn.health). 
@@ -44,8 +43,8 @@ The function will return:
 
 
 
-* `key`: This is the access key that will be required to use the subsequent upload and download functions. To ensure security, this key is only valid for 24 hours.
-* `expiration`: In here, the time, in minutes, until the key expires is stored. It’s an optional output.
+* `key`: This is the access key that will be required to use the API. It is valid for 24 hours.
+* `expiration`: Minutes until the key expires and is no longer valid.
 
 
 ### Uploading data
@@ -54,13 +53,15 @@ To upload data, use the following function:
 
 
 ```
-summary = wc.upload(key,'data.csv')
+summary = willisapi.upload(key,'data.csv')
 ```
 
 
 Enter the `key` that was saved during login.
 
-`data.csv` is where you will provide information on the data you wish to upload. It is a CSV organized in the following format:
+`data.csv` is where information on the data to be uploaded will be given. 
+
+It is a CSV organized in the following format:
 
 
 <table>
@@ -95,19 +96,23 @@ In this CSV:
 
 
 
-* `project_name`: This is the name of the project or study for which you are uploading data. Please note that it is critical this value remains exactly the same for a given project. Otherwise, data will be categorized separately in Brooklyn Health’s backend and may not get processed.
-* `pt_id_external`: This is the unique identifier of the participant, specified by the user. FYI: Brooklyn Health creates its own unique identifier that is used internally.
-* `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.)
-* `time_collected` (optional): This is the time at which the data was originally collected, written in the format YYYY-MM-DD. Though optional, it is necessary for datasets with repeated measures.
-* `workflow_tag`: This tag determines the processing workflow the file uploaded will undergo. The workflow tag will be provided to you by your technical contact at Brooklyn Health.
+* `project_name`: This is the name of the project or study for which you are uploading data. Please note that it is critical this value remains exactly the same for a given project. Otherwise, data will be categorized separately in Brooklyn Health’s backend and may not get processed. \
 
-A sample CSV file is saved in the Github repo in the folder sample_csv. We recommend you use that sample CSV as a starting point and fill it in with information on the data you are trying to upload.
+* `pt_id_external`: This is the unique identifier of the participant, specified by the user. \
 
-Once you run the function, it will first check to ensure all information provided is as expected. Then, it will start to securely upload data to Brooklyn Health’s servers. The speed at which this happens depends on your internet upload speed. In interfaces that allow it, a progress bar will be displayed showing the upload.
+* `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.). \
 
-Once the upload is complete, the `summary` output will detail the results of the upload. It will include a list of all files that were uploaded successfully. Importantly, if any uploads failed, those files will be listed as well.
+* `time_collected` (optional): This is the time at which the data was originally collected, written in the format YYYY-MM-DD. Though optional, it is necessary for datasets with repeated measures. \
 
-After the upload, Brooklyn Health will begin to process data that was uploaded. In case of large uploads, your technical contact at Brooklyn Health will inform you when the processing is complete, at which point, you can proceed to downloading the output measures.
+* `workflow_tag`: This tag determines the processing workflow the file uploaded will undergo. The workflow tag will be provided to you by your contact at Brooklyn Health.
+
+A sampleCSV file is included in the repo. We recommend you use this as a starting point when creating your own `data.csv`. It will ensure all column headings and subsequent entries are formatted correctly.
+
+After triggering the function, it verifies the provided information before securely uploading data to Brooklyn Health’s servers. Upload speed relies on your internet connection. Where possible, an upload progress bar is displayed.
+
+After uploading, the summary will show successful and failed uploads. If there are failures (some failures are expected in large uploads), update `data.csv` with only the failed files and rerun the upload function.
+
+After uploading, Brooklyn Health will begin to process the data. For large uploads, your Brooklyn Health contact will notify you when processing is complete, allowing you to download the output measures.
 
 
 ### Downloading measures
@@ -120,7 +125,9 @@ measures = willisapi.download(key, project_name = 'project_name')
 ```
 
 
-When this function is triggered, we will start to collate the measures calculated from all data from the specified project into a dataframe. This dataframe will be returned in `measures`, which will be formatted as shown below:
+`project_name` was defined by you in the `data.csv`.
+
+On triggering this function, Brooklyn Health will compile all measures from the specified project into a dataframe. This dataframe, saved as "measures," will be formatted as shown below:
 
 
 <table>
@@ -159,7 +166,7 @@ The table begins with identifiers for the data file, specifically the `project_n
 
 Each of the measure names are described in the [OpenWillis documentation](https://github.com/bklynhlth/openwillis/wiki), specifically in each function’s dedicated page under [List of Functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions). You can also reach out to your technical contact at Brooklyn Health for help understanding the output variables.
 
-***
+––
 
 Brooklyn Health is a small team of clinicians, scientists, and engineers based in Brooklyn, NY. 
 
