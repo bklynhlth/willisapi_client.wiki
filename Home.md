@@ -68,7 +68,7 @@ Enter the `key` that was saved during login.
    </td>
    <td><code>pt_id_external</code>
    </td>
-   <td><code>filepath</code>
+   <td><code>file_path</code>
    </td>
    <td><code>time_collected</code>
    </td>
@@ -96,7 +96,7 @@ In this CSV:
 
 * `project_name`: This is the name of the project or study for which you are uploading data. Please note that it is critical this value remains exactly the same for a given project. Otherwise, data will be categorized separately in Brooklyn Health’s backend and may not get processed.
 * `pt_id_external`: This is the unique identifier of the participant, specified by the user. FYI: Brooklyn Health creates its own unique identifier that is used internally.
-* `filepath`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.)
+* `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.)
 * `time_collected` (optional): This is the time at which the data was originally collected, written in the format YYYY-MM-DD. Though optional, it is necessary for datasets with repeated measures.
 * `workflow_tag`: This tag determines the processing workflow the file uploaded will undergo. The workflow tag will be provided to you by your technical contact at Brooklyn Health.
 
