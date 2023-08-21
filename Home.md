@@ -14,7 +14,9 @@ Use of the WillisAPI assumes that your system...
 
 To install the client, simply run: 
 
-`pip install willisapi_client`
+```
+pip install willisapi_client
+```
 
 Then, enter a python environment. From there, you’ll want to run:
 
