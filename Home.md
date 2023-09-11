@@ -1,5 +1,6 @@
 Welcome to the Github Wiki for the WillisAPI Client, the official python interface for interacting with Brooklyn Health’s WillisAPI. Here, you will find setup and user instructions. 
 
+![](https://github.com/bklynhlth/willisapi_client/blob/main/images/images001.png)
 
 ### Gaining access
 
