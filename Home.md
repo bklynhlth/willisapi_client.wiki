@@ -11,15 +11,27 @@ If you already have an account, you should have received an email from [no-reply
 
 ### Getting started
 
-Use of the WillisAPI assumes that your system...
+To begin, you have the option to create a virtual environment for the WillisAPI Client. This step is recommended but not mandatory.
+
+
+```
+pip install virtualenv
+virtualenv willisapi_client --python=3.9
+source willisapi_client/bin/activate
+```
+
+
+**Note**: For stable behavior, it's recommended to utilize any Python version above 3.9.
 
 To install the client, simply run: 
+
 
 ```
 pip install willisapi_client
 ```
 
-Then, enter a python environment. From there, you’ll want to run:
+
+Then, **enter a python environment**. From there, you’ll want to run:
 
 
 ```
@@ -47,7 +59,7 @@ The function will return:
 
 
 * `key`: This is the access key that will be required to use the API. It is valid for 24 hours.
-* `expiration`: Minutes until the key expires and is no longer valid.
+* `expiration`: The date/time when the key will expire, in the format YYYY-MM-DD-HH-MM-SS.
 
 
 ### Uploading data
@@ -79,8 +91,12 @@ It is a CSV organized in the following format:
    </td>
    <td><code>workflow_tags</code>
    </td>
+   <td><code>language</code>
+   </td>
   </tr>
   <tr>
+   <td><code>...</code>
+   </td>
    <td><code>...</code>
    </td>
    <td><code>...</code>
@@ -99,21 +115,31 @@ In this CSV:
 
 
 
-* `project_name`: This is the name of the project or study for which you are uploading data. Please note that it is critical this value remains exactly the same for a given project. Otherwise, data will be categorized separately in Brooklyn Health’s backend and may not get processed. \
+* `project_name`: This is the name of the project or study for which you are uploading data. Please note that it is critical this value remains exactly the same for a given project. Otherwise, data will be categorized separately in Brooklyn Health’s backend and may not get processed.
 
-* `pt_id_external`: This is the unique identifier of the participant, specified by the user. \
+* `pt_id_external`: This is the unique identifier of the participant, specified by the user.
 
-* `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.). \
+* `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.).
 
-* `time_collected` (optional): This is the time at which the data was originally collected, written in the format YYYY-MM-DD. Though optional, it is necessary for datasets with repeated measures. \
+* `time_collected` (optional): This is the time at which the data was originally collected, written in the format YYYY-MM-DD. Though optional, it is necessary for datasets with repeated measures.
 
 * `workflow_tag`: This tag determines the processing workflow the file uploaded will undergo. The workflow tag will be provided to you by your contact at Brooklyn Health.
+
+* `language`: In cases where the uploaded file contains speech, you will need to specify the language that speech is in. If this column is left empty, the API will assume US English. Otherwise, use the language codes [here](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html) to specify the language your file contains.
 
 A sampleCSV file is included in the repo. We recommend you use this as a starting point when creating your own `data.csv`. It will ensure all column headings and subsequent entries are formatted correctly.
 
 After triggering the function, it verifies the provided information before securely uploading data to Brooklyn Health’s servers. Upload speed relies on your internet connection. Where possible, an upload progress bar is displayed.
 
-After uploading, the summary will show successful and failed uploads. If there are failures (some failures are expected in large uploads), update `data.csv` with only the failed files and rerun the upload function.
+After uploading, the summary will show successful and failed uploads. If there are failures (some failures are expected in large uploads), you can re-run the command with the same CSV and the API will automatically ignore files that were successfully uploaded in the previous attempt.
+
+If, for any reason, you want to force reupload files that have previously been uploaded, you can use the command in the manner shown below and the API will replace the previously uploaded files.
+
+
+```
+summary = willisapi.upload(key,'data.csv', reupload='force')
+```
+
 
 After uploading, Brooklyn Health will begin to process the data. For large uploads, your Brooklyn Health contact will notify you when processing is complete, allowing you to download the output measures.
 
