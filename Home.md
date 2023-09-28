@@ -48,7 +48,7 @@ Once you are in a python environment, use the following function to log in:
 
 
 ```
-key, expiration = willisapi.login(username, password)
+key, expiration = willisapi.login('username', 'password')
 ```
 
 
