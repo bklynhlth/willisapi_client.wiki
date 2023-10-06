@@ -1,6 +1,5 @@
 Welcome to the Github Wiki for the WillisAPI Client, the official python interface for interacting with Brooklyn Health’s WillisAPI. Here, you will find setup and user instructions. 
 
-![](https://github.com/bklynhlth/willisapi_client/blob/main/images/images001.png)
 
 ### Gaining access
 
@@ -121,13 +120,13 @@ In this CSV:
 
 * `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.).
 
-* `time_collected` (optional): This is the time at which the data was originally collected, written in the format YYYY-MM-DD. Though optional, it is necessary for datasets with repeated measures.
+* `time_collected` (optional): This is the timepoint associated with the file. It can be a date in YYYY-MM-DD or simply a label such as ‘screening’, ‘baseline’, or ‘visit2’. Though optional, it is necessary for datasets with repeated measures.
 
 * `workflow_tag`: This tag determines the processing workflow the file uploaded will undergo. The workflow tag will be provided to you by your contact at Brooklyn Health.
 
-* `language`: In cases where the uploaded file contains speech, you will need to specify the language that speech is in. If this column is left empty, the API will assume US English. Otherwise, use the language codes [here](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html) to specify the language your file contains.
+* `Language`: This specifies the language contained in the file. Use the language codes provided by Brooklyn Health to specify the language your file contains. An empty language column will lead to upload failure.
 
-A sampleCSV file is included in the repo. We recommend you use this as a starting point when creating your own `data.csv`. It will ensure all column headings and subsequent entries are formatted correctly.
+A sample CSV file is included in the repo. We recommend you use this as a starting point when creating your own `data.csv`. It will ensure all column headings and subsequent entries are formatted correctly.
 
 After triggering the function, it verifies the provided information before securely uploading data to Brooklyn Health’s servers. Upload speed relies on your internet connection. Where possible, an upload progress bar is displayed.
 
