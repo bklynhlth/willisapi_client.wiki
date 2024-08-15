@@ -214,7 +214,7 @@ If, for any reason, you want to force reupload files that have previously been u
 
 
 ```
-summary = willisapi.upload(key,'data.csv', reupload='force')
+summary = willisapi.upload(key,'data.csv', force_upload=True)
 ```
 
 
