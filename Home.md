@@ -28,12 +28,10 @@ Welcome to the Github Wiki for the WillisAPI Client, the official python interfa
 
 Before you can get started with WillisAPI, you will need to have an account with Brooklyn Health. If you don’t have one just yet and are interested in using the API, be sure to [getintouch@brooklyn.health](mailto:getintouch@brooklyn.health). 
 
-If you already have an account, you should have received an email from [no-reply@verificationemail.com](mailto:no-reply@verificationemail.com) with account setup instructions. Click on the link in the email to finish creating your account.
-
 
 ## Getting started
 
-To begin, you have the option to create a virtual environment for the WillisAPI Client. This step is recommended but not mandatory.
+Before you begin, we recommend you create a virtual environment for the WillisAPI Client. 
 
 
 ```
@@ -43,7 +41,7 @@ source willisapi_client/bin/activate
 ```
 
 
-**Note**: For stable behavior, it's recommended to utilize any Python version above 3.9.
+**Note**: For stable behavior, it's recommended to use any Python version above 3.9.
 
 To install the client, simply run: 
 
@@ -83,8 +81,8 @@ The function will return:
 * `key`: This is the access key that will be required to use the API. It is valid for 24 hours.
 * `expiration`: The date/time when the key will expire, in the format YYYY-MM-DD-HH-MM-SS.
 
-
-## Uploading data
+## Digital phenotyping
+### Uploading data
 
 To upload data, use the following function:
 
@@ -219,7 +217,7 @@ summary = willisapi.upload(key,'data.csv', force_upload=True)
 
 
 
-## Downloading measures
+### Downloading measures
 
 After uploading, Brooklyn Health will begin to process the data. Your Brooklyn Health contact will notify you when processing is complete, allowing you to download the output measures.
 
@@ -271,6 +269,22 @@ On triggering this function, Brooklyn Health will compile all measures from the 
 The table begins with identifiers for the data file, specifically the `project_name`, `pt_id_external`, `filename`, and `time_collected` if originally specified by the user. The remainder of the columns are digital health measures calculated from the data file.
 
 Each of the measure names are described in the [OpenWillis documentation](https://github.com/bklynhlth/openwillis/wiki), specifically in each function’s dedicated page under [List of Functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions). You can also reach out to your technical contact at Brooklyn Health for help understanding the output variables.
+
+## Digital phenotyping
+
+We’re happy to say our diarization correction model reported on [here](https://arxiv.org/pdf/2406.04927) can be accessed through WillisAPI. 
+
+To so do, use the following function:
+
+```
+transcript_corrected = willisapi.willis_diarize(key,'transcript.json')
+```
+
+Use the `key` from when you logged in. `transcript.json` is the path to a JSON file of a transcription acquired through AWS or WhisperX
+
+Upon triggering this function, Brooklyn Health will process the input transcription using the WillisDiarize model and then return the JSON back to you with corrected speaker labels.
+
+Note: We currently only support transcription JSONs from AWS and WhisperX.
 
 ––
 
