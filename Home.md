@@ -270,7 +270,7 @@ The table begins with identifiers for the data file, specifically the `project_n
 
 Each of the measure names are described in the [OpenWillis documentation](https://github.com/bklynhlth/openwillis/wiki), specifically in each function’s dedicated page under [List of Functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions). You can also reach out to your technical contact at Brooklyn Health for help understanding the output variables.
 
-## Digital phenotyping
+## WillisDiarize
 
 We’re happy to say our diarization correction model reported on [here](https://arxiv.org/pdf/2406.04927) can be accessed through WillisAPI. 
 
