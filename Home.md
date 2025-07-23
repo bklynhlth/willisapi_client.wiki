@@ -82,7 +82,7 @@ The function will return:
 * `expiration`: The date/time when the key will expire, in the format YYYY-MM-DD-HH-MM-SS.
 
 ## Audio analysis
-### Uploading data
+### Uploading recordings
 
 To upload data, use the following function:
 
