@@ -81,7 +81,7 @@ The function will return:
 * `key`: This is the access key that will be required to use the API. It is valid for 24 hours.
 * `expiration`: The date/time when the key will expire, in the format YYYY-MM-DD-HH-MM-SS.
 
-## Digital phenotyping
+## Audio analysis
 ### Uploading data
 
 To upload data, use the following function:
