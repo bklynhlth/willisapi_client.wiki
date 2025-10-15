@@ -101,9 +101,13 @@ It is a CSV organized in the following format:
 
 <table>
   <tr>
-   <td><code>project_name</code>
+   <td><code>study_id</code>
    </td>
-   <td><code>pt_id_external</code>
+   <td><code>site_id</code>
+   </td>
+   <td><code>rater_email</code>
+   </td>
+   <td><code>participant_id</code>
    </td>
    <td><code>age</code>
    </td>
@@ -113,23 +117,19 @@ It is a CSV organized in the following format:
    </td>
    <td><code>language</code>
    </td>
+   <td><code>visit_name</code>
+   </td>
+   <td><code>visit_order</code>
+   </td>
+   <td><code>coa_name</code>
+   </td>
+   <td><code>coa_item_number</code>
+   </td>
+   <td><code>coa_item_value</code>
+   </td>
    <td><code>time_collected</code>
    </td>
-   <td><code>study_arm</code>
-   </td>
-   <td><code>clinical_score_a</code>
-   </td>
-   <td><code>clinical_score_b</code>
-   </td>
-   <td><code>clinical_score_c</code>
-   </td>
-   <td><code>clinical_score_d</code>
-   </td>
-   <td><code>clinical_score_e</code>
-   </td>
    <td><code>file_path</code>
-   </td>
-   <td><code>workflow_tags</code>
    </td>
   </tr>
   <tr>
