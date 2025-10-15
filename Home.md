@@ -191,7 +191,7 @@ In this CSV:
 
 * `visit_order`: This is the order of the study visit, specified by the user us a number. For example, if the first study visit is screening and the second study visit is baseline, visit_order would be "0" for screening and "1" for baseline.
 
-* `coa_name`: This is the name of the coa, specified by the user as a string (e.g., madrs).
+* `coa_name`: This is the name of the coa, specified by the user as a string (e.g., MADRS).
 
 * `coa_item_number`: This is the coa item number, specified by the user as a number.
 
