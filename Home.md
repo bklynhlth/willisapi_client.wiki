@@ -88,7 +88,7 @@ To upload data, use the following function:
 
 
 ```
-summary = willisapi.upload(key,'data.csv')
+summary = willisapi.metadata_upload(key,'data.csv')
 ```
 
 
@@ -171,35 +171,35 @@ In this CSV:
 
 
 
-* `project_name`: This is the name of the project or study for which you are uploading data. Please note that it is critical this value remains exactly the same for a given project. Otherwise, data will be categorized separately in Brooklyn Health’s backend and may not get processed.
+* `study_id`: This is the study identifier, specified by the user as a string.
 
-* `pt_id_external`: This is the unique identifier of the participant, specified by the user.
+* `site_id`: This is the site identifier, specified by the user as a string.
+
+* `rater_email`: This is the email address of the rater, used to uniquely identify the rater who administered the assessment.
+
+* `participant_id`: This is the participant identifier, specified by the user as a string.
 
 * `age` (optional): This is the participant's age, specified by the user as a number.
 
-* `sex` (optional): This is the participant's sex, specified by the user as either M/F or 0/1.
+* `sex` (optional): This is the participant's sex, specified by the user as a string.
 
-* `race` (optional): This is the participant's race, specified by the user as a string or a numerical.
+* `race` (optional): This is the participant's race, specified by the user as a string.
 
-* `language`: This specifies the language contained in the file. Use the language codes provided by Brooklyn Health to specify the language your file contains. If the language column is left empty, US English will be the assumed language.
+* `language` (optional): This is the participant's language country code (e.g., "en-US").
 
-* `time_collected` (optional): This is the timepoint associated with the file. It can be a date in YYYY-MM-DD or simply a label such as ‘screening’, ‘baseline’, or ‘visit2’. Though optional for a successful upload, it is necessary for datasets with repeated measures.
+* `visit_name`: This is the name of the study visit, specified by the user as a string (e.g., "screening").
 
-* `study_arm` (optional): This is the arm the participant was assigned to in the study. It can be a string (e.g.,`'placebo'`, `'treatment'`) or a number (0, 1, 2, ...).
+* `visit_order`: This is the order of the study visit, specified by the user us a number. For example, if the first study visit is screening and the second study visit is baseline, visit_order would be "0" for screening and "1" for baseline.
 
-* `clinical_score_a` (optional): This is the participant's clinical score (1), specified by the user, and can be represented using any string or number.
+* `coa_name`: This is the name of the coa, specified by the user as a string (e.g., madrs).
 
-* `clinical_score_b` (optional): This is the participant's clinical score (2), specified by the user, and can be represented using any string or number.
+* `coa_item_number`: This is the coa item number, specified by the user as a number.
 
-* `clinical_score_c` (optional): This is the participant's clinical score (3), specified by the user, and can be represented using any string or number.
+* `coa_item_value`: This is the coa item score, specified by the user as a numer.
 
-* `clinical_score_d` (optional): This is the participant's clinical score (4), specified by the user, and can be represented using any string or number.
+* `time_collected`: This is the timepoint the coa was collected, formatted as MM/DD/YYYY HH:MM:SS.
 
-* `clinical_score_e` (optional): This is the participant's clinical score (5), specified by the user, and can be represented using any string or number.
-
-* `file_path`: This is the _local_ path for the file that you are trying to upload. Please enter the full file path, _including the file extension _(e.g., .wav, .mp4, etc.).
-
-* `workflow_tag`: This tag determines the processing workflow the file uploaded will undergo. The workflow tag will be provided to you by your contact at Brooklyn Health.
+* `file_path`: This is the local path for the file that you are trying to upload. Please enter the full file path, _including the file extension.
 
 
 A sample CSV file is included in the repo. We recommend you use this as a starting point when creating your own `data.csv`. It will ensure all column headings and subsequent entries are formatted correctly.
@@ -212,7 +212,7 @@ If, for any reason, you want to force reupload files that have previously been u
 
 
 ```
-summary = willisapi.upload(key,'data.csv', force_upload=True)
+summary = willisapi.metadata_upload(key,'data.csv', force_upload=True)
 ```
 
 
