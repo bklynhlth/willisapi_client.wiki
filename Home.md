@@ -36,12 +36,12 @@ Before you begin, we recommend you create a virtual environment for the WillisAP
 
 ```
 pip install virtualenv
-virtualenv willisapi_client --python=3.9
+virtualenv willisapi_client --python=3.10
 source willisapi_client/bin/activate
 ```
 
 
-**Note**: For stable behavior, it's recommended to use any Python version above 3.9.
+**Note**: For stable behavior, it's recommended to use any Python version above 3.10.
 
 To install the client, simply run: 
 
