@@ -64,22 +64,11 @@ See below for instructions on login, upload, and download.
 
 ## Login and access key
 
-Once you are in a python environment, use the following function to log in:
+After successfully registering on the Willis application, follow the steps below to retrieve your login key:
 
-
-```
-key, expiration = willisapi.login('username', 'password')
-```
-
-
-Your username is your email. Enter the same password used during account setup.
-
-The function will return:
-
-
-
-* `key`: This is the access key that will be required to use the API. It is valid for 24 hours.
-* `expiration`: The date/time when the key will expire, in the format YYYY-MM-DD-HH-MM-SS.
+1. Log in to the Willis application.
+2. Go to your profile section.
+3. Navigate to Personal Access Token (access key) and copy it for use in the client. This is the access key that will be required to use the API.
 
 ## Audio analysis
 ### Uploading recordings
@@ -88,7 +77,7 @@ To upload data, use the following function:
 
 
 ```
-summary = willisapi.metadata_upload(key,'data.csv')
+summary = willisapi.upload(key,'data.csv')
 ```
 
 
@@ -212,79 +201,9 @@ If, for any reason, you want to force reupload files that have previously been u
 
 
 ```
-summary = willisapi.metadata_upload(key,'data.csv', force_upload=True)
+summary = willisapi.upload(key,'data.csv', force_upload=True)
 ```
 
-
-
-### Downloading measures
-
-After uploading, Brooklyn Health will begin to process the data. Your Brooklyn Health contact will notify you when processing is complete, allowing you to download the output measures.
-
-To download processed measures, use the following function:
-
-
-```
-measures = willisapi.download(key, project_name = 'project_name')
-```
-
-
-`project_name` was defined by you in the `data.csv`.
-
-On triggering this function, Brooklyn Health will compile all measures from the specified project into a dataframe. This dataframe, saved as "measures," will be formatted as shown below:
-
-
-<table>
-  <tr>
-   <td><code>project_name</code>
-   </td>
-   <td><code>pt_id_external</code>
-   </td>
-   <td><code>filename</code>
-   </td>
-   <td><code>time_collected</code>
-   </td>
-   <td><code>[measureN]</code>
-   </td>
-   <td><code>[measureN+1]</code>
-   </td>
-  </tr>
-  <tr>
-   <td><code>...</code>
-   </td>
-   <td><code>...</code>
-   </td>
-   <td><code>...</code>
-   </td>
-   <td><code>...</code>
-   </td>
-   <td><code>...</code>
-   </td>
-   <td><code>...</code>
-   </td>
-  </tr>
-</table>
-
-
-The table begins with identifiers for the data file, specifically the `project_name`, `pt_id_external`, `filename`, and `time_collected` if originally specified by the user. The remainder of the columns are digital health measures calculated from the data file.
-
-Each of the measure names are described in the [OpenWillis documentation](https://github.com/bklynhlth/openwillis/wiki), specifically in each function’s dedicated page under [List of Functions](https://github.com/bklynhlth/openwillis/wiki/List-of-functions). You can also reach out to your technical contact at Brooklyn Health for help understanding the output variables.
-
-## WillisDiarize
-
-We’re happy to say our diarization correction model reported on [here](https://arxiv.org/pdf/2406.04927) can be accessed through WillisAPI. 
-
-To so do, use the following function:
-
-```
-transcript_corrected = willisapi.willis_diarize(key,'transcript.json')
-```
-
-Use the `key` from when you logged in. `transcript.json` is the path to a JSON file of a transcription acquired through AWS or WhisperX
-
-Upon triggering this function, Brooklyn Health will process the input transcription using the WillisDiarize model and then return the JSON back to you with corrected speaker labels.
-
-Note: We currently only support transcription JSONs from AWS and WhisperX.
 
 ––
 
