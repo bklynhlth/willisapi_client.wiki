@@ -126,7 +126,7 @@ Calling the WillisAPI `processed_upload()` function  initiates secure data uploa
 To upload processed data (WillisPipeline output), use the following function: 
 
 ```
-summary = willisapi.processed_upload(key = key, input = input.csv, output_path = '/user/ssm-user/willisoutput')
+summary = willisapi.processed_upload(api_key = key, csv_path = input.csv, output_path = '/user/ssm-user/willisoutput')
 ```
 
 Enter your `key`, the `input` file that was provided to WillisPipeline (e.g., input.csv),  and the `output_path` where WillisPipeline output is saved.
