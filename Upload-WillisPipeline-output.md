@@ -26,5 +26,5 @@ print(summary)
 
 ### Returns
 
-* `summary`: a dictionary containing the summary and status of the upload results
+* `summary`: a dataframe containing the summary and status of the upload results
 
