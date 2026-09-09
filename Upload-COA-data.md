@@ -24,7 +24,7 @@ print(summary)
 
 ### Returns
 
-* `dict`: A dictionary containing summary and status of the upload results
+* `summary`: A dictionary containing summary and status of the upload results
 
 ## JSON preparation
 
