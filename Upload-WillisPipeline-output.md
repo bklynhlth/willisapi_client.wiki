@@ -21,7 +21,7 @@ print(summary)
 
 * `api_key` (str): Personal access token provided by Brooklyn Health  
 * `csv_path` (str): File path to the prepared CSV file  
-* out`p`ut\_path (str): Directory path where WillisPipeline outputs are saved  
+* `output_path` (str): Directory path where WillisPipeline outputs are saved  
 * `score_type` (str): Source of score, either ‘rater’ or ‘reviewer’
 
 ### Returns
