@@ -36,6 +36,6 @@ This key will be provided to authorized users by Brooklyn Health staff. To get y
 
 WillisAPI Client functions are listed below and associated documentation is linked.
 
-* Upload COA data to Willis  
-* Upload WillisPipeline output to Willis
+* [Upload COA data](https://github.com/bklynhlth/willisapi_client/wiki/Upload-COA-data)  
+* [Upload WillisPipeline output](https://github.com/bklynhlth/willisapi_client/wiki/Upload-WillisPipeline-output)
 
