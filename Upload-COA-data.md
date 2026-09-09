@@ -188,11 +188,11 @@ The JSON file below demonstrates how a MADRS record would be uploaded alongside 
                         "Value": "/path/to/file.txt"
                       },
                       {
-                        "ItemOID": "IT.MADRS.RECORDING.0",
+                        "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.0",
                         "Value": "/path/to/file.mp4"
                       },
                       {
-                        "ItemOID": "IT.MADRS.RECORDING.1",
+                        "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.1",
                         "Value": "/path/to/file.mp4"
                       }
                     ]
