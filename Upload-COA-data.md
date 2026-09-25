@@ -59,11 +59,21 @@ ClinicalData
 * `StudyEventOID` (str): Unique visit identifier, e.g. “Day14”  
 * `InstanceName` (str): Visit name, e.g. “Day 14”  
 * `StudyEventRepeatKey` (str, optional): Visit iteration, e.g. “1”; default \= 1
+* `StudyEventDateTime.WindowStart` (str, optional): Expected visit start time, e.g. “2026-09-08T00:00:00Z”
+* `StudyEventDateTime.WindowEnd` (str, optional): Expected visit end time, e.g. “2026-09-09T00:00:00Z”
+* `StudyEventDateTime.ActualStart` (str): Actual visit start time, e.g. “2026-09-08T09:00:00Z”
+* `StudyEventDateTime.ActualEnd` (str, optional): Actual visit end time, e.g. “2026-09-08T11:00:00Z”
 
 ### FormData
 
 * `FormOID` (str): Unique COA identifier, e.g. “MADRS”  
 * `FormRepeatKey` (str, optional): COA iteration, e.g. “1”; default \= 1
+* `FormLanguage` (str): Form language code, e.g. “en-US”; Supported language codes are available [here](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html).
+* `FormDateTime.ActualStart` (str): Form start time, e.g. “2026-09-08T09:30:00Z”
+* `FormDateTime.ActualEnd` (str): Form submission time, e.g. “2026-09-08T10:00:00Z”
+* `ReporterRef.ReporterType` (str, optional):, e.g. “data_originator” or “reporting_facilitator”; default = “data_originator”
+* `ReporterRef.ReporterOID` (str): Reporter email address, e.g. “jane.smith@clinic.com”
+* `ReporterRef.ReporterName` (str, optional): Reporter full name, e.g. “Jane Smith”
 
 ### ItemGroupData
 
@@ -99,10 +109,26 @@ The JSON file below demonstrates how a MADRS record would be uploaded alongside 
             "StudyEventOID": "SE.SCREENING",
             "InstanceName": "screening",
             "StudyEventRepeatKey": "1",
+            "StudyEventDateTime": {
+              "WindowStart": "2026-09-08T09:00:00Z",
+              "WindowEnd": "2026-09-09T00:00:00Z",
+              "ActualStart": "2026-09-08T09:00:00Z",
+              "ActualEnd": "2026-09-08T11:30:00Z"
+            },
             "FormData": [
               {
                 "FormOID": "F.MADRS",
                 "FormRepeatKey": "1",
+                "FormLanguage": "en-US",
+                "FormDateTime": {
+                  "ActualStart": "2026-09-08T09:15:00Z",
+                  "ActualEnd": "2026-09-08T10:15:00Z"
+                },
+                "ReporterRef": {
+                  "ReporterType": "data_originator",
+                  "ReporterOID": "jane.smith@clinic.com",
+                  "ReporterName": "Jane Smith"
+                },
                 "ItemGroupData": [
                   {
                     "ItemGroupOID": "IG.MADRS",
