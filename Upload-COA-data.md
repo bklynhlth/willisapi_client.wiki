@@ -61,7 +61,7 @@ ClinicalData
 * `StudyEventRepeatKey` (str, optional): Visit iteration, e.g. “1”; default \= 1
 * `StudyEventDateTime.WindowStart` (str, optional): Expected visit start time, e.g. “2026-09-08T00:00:00Z”
 * `StudyEventDateTime.WindowEnd` (str, optional): Expected visit end time, e.g. “2026-09-09T00:00:00Z”
-* `StudyEventDateTime.ActualStart` (str): Actual visit start time, e.g. “2026-09-08T09:00:00Z”
+* `StudyEventDateTime.ActualStart` (str, optional): Actual visit start time, e.g. “2026-09-08T09:00:00Z”
 * `StudyEventDateTime.ActualEnd` (str, optional): Actual visit end time, e.g. “2026-09-08T11:00:00Z”
 
 ### FormData
