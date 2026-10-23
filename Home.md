@@ -36,6 +36,7 @@ This key will be provided to authorized users by Brooklyn Health staff. To get y
 
 WillisAPI Client functions are listed below and associated documentation is linked.
 
+* [Refresh API key](https://github.com/bklynhlth/willisapi_client/wiki/Refresh-API-key)  
 * [Upload COA data](https://github.com/bklynhlth/willisapi_client/wiki/Upload-COA-data)  
 * [Upload WillisPipeline output](https://github.com/bklynhlth/willisapi_client/wiki/Upload-WillisPipeline-output)
 
