@@ -72,8 +72,8 @@ ClinicalData
 
 ### StudyEventData
 
-* `StudyEventOID` (str): Unique visit identifier, e.g. “Day14”
-* `InstanceName` (str): Visit name, e.g. “Day 14”
+* `StudyEventOID` (str): Unique visit identifier, e.g. “SE.SCREENING”
+* `InstanceName` (str): Visit name, e.g. “screening”
 * `StudyEventRepeatKey` (str): Visit iteration, e.g. “1”
 * `StudyEventDateTime.WindowStart` (str): Expected visit start time, e.g. “2026-09-08T00:00:00Z”
 * `StudyEventDateTime.WindowEnd` (str): Expected visit end time, e.g. “2026-09-09T00:00:00Z”
@@ -82,7 +82,7 @@ ClinicalData
 
 ### FormData
 
-* `FormOID` (str): Unique COA identifier, e.g. “MADRS”
+* `FormOID` (str): Unique COA identifier, e.g. “F.MADRS”
 * `FormRepeatKey` (str): COA iteration, e.g. “1”
 * `FormLanguage` (str): Form language code, e.g. “en-US”; Supported language codes are available [here](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html).
 * `FormDateTime.ActualStart` (str): Form start time, e.g. “2026-09-08T09:30:00Z”
@@ -96,9 +96,9 @@ ClinicalData
 
 ### ItemGroupData
 
-* `ItemGroupOID` (str): Identifier for the data group, e.g. “IG.SCORES” and “IG.ATTACHMENTS”
+* `ItemGroupOID` (str): Identifier for the data group, e.g. “IG.ITEMS” and “IG.ATTACHMENTS”
 * `ItemData`
-  * `ItemOID` (str): Data identifier, e.g. “MADRS01_SCORE”, “MADRS_NOTES_PATH”, “MADRS_RECORDING_PATH”
+  * `ItemOID` (str): Data identifier, e.g. “IT.01.REPSAD”, “IT.NOTES_PATH.0”, “IT.RECORDING_PATH.0”
   * `Value`(str): Data value, e.g. “4”, “/path/to/file.txt”, “/path/to/file.mp4”
 
 Supported file types for item notes are TXT, PDF, JPEG, and PNG.  
@@ -200,46 +200,46 @@ The JSON file below demonstrates how a MADRS record would be uploaded alongside 
                   },
                   "ItemGroupData": [
                     {
-                      "ItemGroupOID": "IG.SCORES",
+                      "ItemGroupOID": "IG.ITEMS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS01_SCORE",
+                          "ItemOID": "IT.01.REPSAD",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS02_SCORE",
+                          "ItemOID": "IT.02.APPSAD",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS03_SCORE",
+                          "ItemOID": "IT.03.INTENS",
                           "Value": "4"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS04_SCORE",
+                          "ItemOID": "IT.04.REDSLP",
                           "Value": "1"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS05_SCORE",
+                          "ItemOID": "IT.05.REDAPP",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS06_SCORE",
+                          "ItemOID": "IT.06.CONDIF",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS07_SCORE",
+                          "ItemOID": "IT.07.LASSIT",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS08_SCORE",
+                          "ItemOID": "IT.08.INAFEL",
                           "Value": "1"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS09_SCORE",
+                          "ItemOID": "IT.09.PESTHT",
                           "Value": "0"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS10_SCORE",
+                          "ItemOID": "IT.10.SUITHT",
                           "Value": "0"
                         }
                       ]
@@ -248,19 +248,19 @@ The JSON file below demonstrates how a MADRS record would be uploaded alongside 
                       "ItemGroupOID": "IG.ATTACHMENTS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS_NOTES_PATH.0",
+                          "ItemOID": "IT.NOTES_PATH.0",
                           "Value": "/path/to/file.txt"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_NOTES_PATH.1",
+                          "ItemOID": "IT.NOTES_PATH.1",
                           "Value": "/path/to/file.txt"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.0",
+                          "ItemOID": "IT.RECORDING_PATH.0",
                           "Value": "/path/to/file.mp4"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.1",
+                          "ItemOID": "IT.RECORDING_PATH.1",
                           "Value": "/path/to/file.mp4"
                         }
                       ]
@@ -334,10 +334,10 @@ The JSON file below demonstrates how a Data Change Request (DCR) update can be u
                   },
                   "ItemGroupData": [
                     {
-                      "ItemGroupOID": "IG.SCORES",
+                      "ItemGroupOID": "IG.ITEMS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS03_SCORE",
+                          "ItemOID": "IT.03.INTENS",
                           "Value": "3"
                         }
                       ]
@@ -450,46 +450,46 @@ The JSON file below demonstrates how the reconcile operation can sync more than 
                   },
                   "ItemGroupData": [
                     {
-                      "ItemGroupOID": "IG.SCORES",
+                      "ItemGroupOID": "IG.ITEMS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS01_SCORE",
+                          "ItemOID": "IT.01.REPSAD",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS02_SCORE",
+                          "ItemOID": "IT.02.APPSAD",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS03_SCORE",
+                          "ItemOID": "IT.03.INTENS",
                           "Value": "4"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS04_SCORE",
+                          "ItemOID": "IT.04.REDSLP",
                           "Value": "1"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS05_SCORE",
+                          "ItemOID": "IT.05.REDAPP",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS06_SCORE",
+                          "ItemOID": "IT.06.CONDIF",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS07_SCORE",
+                          "ItemOID": "IT.07.LASSIT",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS08_SCORE",
+                          "ItemOID": "IT.08.INAFEL",
                           "Value": "1"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS09_SCORE",
+                          "ItemOID": "IT.09.PESTHT",
                           "Value": "0"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS10_SCORE",
+                          "ItemOID": "IT.10.SUITHT",
                           "Value": "0"
                         }
                       ]
@@ -498,19 +498,19 @@ The JSON file below demonstrates how the reconcile operation can sync more than 
                       "ItemGroupOID": "IG.ATTACHMENTS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS_NOTES_PATH.0",
+                          "ItemOID": "IT.NOTES_PATH.0",
                           "Value": "/path/to/file.txt"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_NOTES_PATH.1",
+                          "ItemOID": "IT.NOTES_PATH.1",
                           "Value": "/path/to/file.txt"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.0",
+                          "ItemOID": "IT.RECORDING_PATH.0",
                           "Value": "/path/to/file.mp4"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.1",
+                          "ItemOID": "IT.RECORDING_PATH.1",
                           "Value": "/path/to/file.mp4"
                         }
                       ]
@@ -564,46 +564,46 @@ The JSON file below demonstrates how the reconcile operation can sync more than 
                   },
                   "ItemGroupData": [
                     {
-                      "ItemGroupOID": "IG.SCORES",
+                      "ItemGroupOID": "IG.ITEMS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS01_SCORE",
+                          "ItemOID": "IT.01.REPSAD",
                           "Value": "5"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS02_SCORE",
+                          "ItemOID": "IT.02.APPSAD",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS03_SCORE",
+                          "ItemOID": "IT.03.INTENS",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS04_SCORE",
+                          "ItemOID": "IT.04.REDSLP",
                           "Value": "4"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS05_SCORE",
+                          "ItemOID": "IT.05.REDAPP",
                           "Value": "2"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS06_SCORE",
+                          "ItemOID": "IT.06.CONDIF",
                           "Value": "3"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS07_SCORE",
+                          "ItemOID": "IT.07.LASSIT",
                           "Value": "1"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS08_SCORE",
+                          "ItemOID": "IT.08.INAFEL",
                           "Value": "4"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS09_SCORE",
+                          "ItemOID": "IT.09.PESTHT",
                           "Value": "1"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS10_SCORE",
+                          "ItemOID": "IT.10.SUITHT",
                           "Value": "2"
                         }
                       ]
@@ -612,11 +612,11 @@ The JSON file below demonstrates how the reconcile operation can sync more than 
                       "ItemGroupOID": "IG.ATTACHMENTS",
                       "ItemData": [
                         {
-                          "ItemOID": "IT.MADRS.MADRS_NOTES_PATH.0",
+                          "ItemOID": "IT.NOTES_PATH.0",
                           "Value": "/path/to/file.txt"
                         },
                         {
-                          "ItemOID": "IT.MADRS.MADRS_RECORDING_PATH.0",
+                          "ItemOID": "IT.RECORDING_PATH.0",
                           "Value": "/path/to/file.mp4"
                         }
                       ]
