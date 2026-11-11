@@ -8,7 +8,8 @@ Each refresh issues a new API key and a new refresh token. The previous API key 
 import willisapi_client as willisapi
 
 result = willisapi.refresh_api_key(
-    refresh_token="your_refresh_token"
+    refresh_token="your_refresh_token",
+    env="preview"
 )
 
 print(result)
@@ -16,11 +17,12 @@ print(result)
 
 ### Parameters
 
-- `refresh_token` (str): Your current refresh token
+- `refresh_token` (str): Your current refresh token.
+- `env` (str, optional): The target environment for the API request; default is "prod".
 
 ### Returns
 
-- `dict`: A dictionary containing the status of the request and, if successful, the new API key and refresh token
+- `dict`: A dictionary containing the status of the request and, if successful, the new API key and refresh token.
 
 ## Key lifecycle
 
@@ -44,3 +46,19 @@ The JSON response below demonstrates the format returned when the API key is ref
   "refresh_token": "your_new_refresh_token"
 }
 ```
+
+## Error codes and messages
+
+This section outlines the possible error codes and their corresponding messages returned by the function.
+
+| Error code | Status  | Message                                                   |
+|------------|---------|-----------------------------------------------------------|
+| 200        | SUCCESS | API key refreshed successfully.                           |
+| 400        | FAILED  | Invalid request. Please check the request payload.        |
+| 400        | FAILED  | Required fields are missing from the request.             |
+| 401        | FAILED  | Invalid or missing access token.                          |
+| 401        | FAILED  | Access token has expired.                                 |
+| 403        | FAILED  | You do not have permission to perform this operation.     |
+| 404        | FAILED  | Resource not found.                                       |
+| 500        | FAILED  | Internal server error.                                    |
+| 503        | FAILED  | The service is temporarily unavailable. Please try again later. |
