@@ -11,7 +11,7 @@ summary = willisapi.coa_upload(
     api_key="your_api_key_here",
     json_path="path/to/json_file.json",
     action="c",
-    env="preview"
+    env="dev"
 )
 
 print(summary)
