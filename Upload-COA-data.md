@@ -10,7 +10,8 @@ import willisapi_client as willisapi
 summary = willisapi.coa_upload(
     api_key="your_api_key_here",
     json_path="path/to/json_file.json",
-    action="c"
+    action="c",
+    env="preview"
 )
 
 print(summary)
@@ -26,6 +27,7 @@ print(summary)
   * `update.overwrite`/`u.ow`: Replace existing data
   * `update.dcr`/`u.dcr`: Update data following DCR, update only in clinical scores
   * `reconcile`/`rc`: Reconcile study data, upload missing records and flag mismatches
+* `env` (str, optional): The target environment for the API request; default is "prod".
 
 ### Returns
 
@@ -654,3 +656,34 @@ The JSON response below demonstrates the format returned when a MADRS upload suc
   ]
 }
 ```
+
+## Error codes and messages
+
+This section lists the overall API errors and upload-level errors, along with their corresponding messages.
+
+### Overall errors
+
+| Error code | Status  | Message                                                         |
+|------------|---------|-----------------------------------------------------------------|
+| 200        | SUCCESS | Data uploaded successfully.                                     |
+| 200        | PARTIAL | Data partially uploaded.                                        |
+| 400        | FAILED  | Data upload failed.                                             |
+| 400        | FAILED  | Invalid request. Please check the request payload.              |
+| 400        | FAILED  | Required fields are missing from the request.                   |
+| 401        | FAILED  | Invalid or missing access token.                                |
+| 401        | FAILED  | Access token has expired.                                       |
+| 403        | FAILED  | You do not have permission to perform this operation.           |
+| 404        | FAILED  | Resource not found.                                             |
+| 500        | FAILED  | Internal server error.                                          |
+| 503        | FAILED  | The service is temporarily unavailable. Please try again later. |
+
+### Upload-level errors
+
+| Error code | Status  | Message                          |
+|------------|---------|----------------------------------|
+| 200        | SUCCESS | Data uploaded successfully.      |
+| 400        | FAILED  | Data upload failed.              |
+| 409        | FAILED  | The record already exists.       |
+| 415        | FAILED  | Unsupported attachment type.     |
+| 500        | FAILED  | Failed to upload the record.     |
+| 502        | FAILED  | Failed to upload the attachment. |
