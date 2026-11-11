@@ -9,7 +9,7 @@ import willisapi_client as willisapi
 
 result = willisapi.refresh_api_key(
     refresh_token="your_refresh_token",
-    env="preview"
+    env="dev"
 )
 
 print(result)
