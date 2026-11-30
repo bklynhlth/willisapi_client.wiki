@@ -29,6 +29,35 @@ print(summary)
   * `reconcile`/`rc`: Reconcile study data, upload missing records and flag mismatches
 * `env` (str, optional): The target environment for the API request; default is "prod".
 
+### Exception handling
+
+The function raises a `WillisException` whenever an API request fails, allowing errors to be handled explicitly using a `try`/`except` block.
+
+```py
+import willisapi_client as willisapi
+from willisapi_client import WillisException
+
+try:
+    summary = willisapi.coa_upload(
+        api_key="your_api_key_here",
+        json_path="path/to/json_file.json",
+        action="c",
+        env="preview"
+    )
+except WillisException as e:
+    print(e.status)
+    print(e.code)
+    print(e.message)
+    print(e.records)
+```
+
+The `WillisException` returns the following details:
+
+* `status`: Overall request status (success or failure).
+* `code`: Code identifying the request result.
+* `message`: Description of the request result or error.
+* `records`: Status and error details for an individual COA record.
+
 ### Returns
 
 * `dict`: A dictionary containing summary and status of the upload results
@@ -641,7 +670,7 @@ The JSON response below demonstrates the format returned when a MADRS upload suc
 {
   "status": "SUCCESS",
   "code": "200",
-  "message": "Upload completed with errors.",
+  "message": "Data uploaded successfully.",
   "records": [
     {
       "StudyOID": "ACM001",
