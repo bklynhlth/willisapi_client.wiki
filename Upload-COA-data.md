@@ -42,7 +42,7 @@ try:
         api_key="your_api_key_here",
         json_path="path/to/json_file.json",
         action="c",
-        env="preview"
+        env="dev"
     )
 except WillisException as e:
     print(e.status)
