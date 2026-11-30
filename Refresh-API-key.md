@@ -20,6 +20,30 @@ print(result)
 - `refresh_token` (str): Your current refresh token.
 - `env` (str, optional): The target environment for the API request; default is "prod".
 
+### Exception handling
+
+The function raises a `WillisException` whenever an API request fails, allowing errors to be handled explicitly using a `try/except` block.
+
+```py
+import willisapi_client as willisapi
+from willisapi_client import WillisException
+
+try:
+    result = willisapi.refresh_api_key(
+        refresh_token="your_refresh_token",
+        env="dev"
+    )
+except WillisException as e:
+    print(e.status)
+    print(e.code)
+    print(e.message)
+```
+
+The WillisException returns the following details:
+- `status`: Overall request status (success or failure).
+- `code`: Code identifying the request result.
+- `message`: Description of the request result or error.
+
 ### Returns
 
 - `dict`: A dictionary containing the status of the request and, if successful, the new API key and refresh token.
